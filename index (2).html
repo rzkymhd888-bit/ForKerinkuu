@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Cantik — Dari Jarvis</title>
+
+  <!-- Google Fonts: Handwritten & Clean Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       VARIABLES & BASE RESET
+       ========================================= */
+    :root {
+      --bg-ivory: #f7f3eb;
+      --bg-ivory-deep: #efe8da;
+      --paper-surface: #fffdf9;
+      --paper-border: #e8decb;
+      --text-ink: #3b2f2f;
+      --text-muted: #7a6864;
+      --accent-pink: #f4c7d0;
+      --accent-rose: #c96d82;
+      --accent-rose-dark: #ad5368;
+      --accent-warm-red: #d95d72;
+      --accent-beige: #e6d6c1;
+      --sticky-bg: #fce9c8;
+      --tape-bg: rgba(232, 206, 172, 0.72);
+
+      --font-hand: 'Caveat', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --shadow-paper:
+        0 18px 40px -18px rgba(72, 49, 44, 0.16),
+        0 4px 14px -4px rgba(72, 49, 44, 0.07),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+
+      --shadow-btn-yes:
+        0 10px 22px -8px rgba(217, 93, 114, 0.55),
+        0 3px 8px -2px rgba(217, 93, 114, 0.25);
+
+      --shadow-btn-no:
+        0 6px 16px -6px rgba(72, 49, 44, 0.18),
+        0 2px 6px rgba(72, 49, 44, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Tekstur kertas subtle pada background utama */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(130, 102, 88, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(201, 109, 130, 0.035) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 253, 249, 0.45) 0%, rgba(239, 232, 218, 0.55) 100%);
+      background-size: 24px 24px, 37px 37px, 100% 100%;
+      background-position: 0 0, 12px 17px, 0 0;
+    }
+
+    /* =========================================
+       PAGE WRAPPER & PAPER CARD
+       ========================================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--paper-surface);
+      border: 1px solid var(--paper-border);
+      border-radius: 14px;
+      padding: 36px 22px 26px;
+      box-shadow: var(--shadow-paper);
+      transform: rotate(-1.2deg);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s ease,
+        opacity 0.4s ease;
+
+      /* Garis tipis kertas surat sangat lembut */
+      background-image:
+        linear-gradient(to bottom, rgba(226, 209, 192, 0.14) 1px, transparent 1px),
+        linear-gradient(165deg, #fffefa 0%, #fdf8ef 100%);
+      background-size: 100% 34px, 100% 100%;
+    }
+
+    .letter-card.is-celebrating {
+      transform: rotate(1.1deg) scale(1.01);
+      box-shadow:
+        0 24px 48px -18px rgba(201, 109, 130, 0.24),
+        0 6px 18px -4px rgba(72, 49, 44, 0.08);
+    }
+
+    .letter-card.is-transitioning {
+      opacity: 0.35;
+      transform: rotate(0deg) scale(0.985);
+    }
+
+    /* =========================================
+       SCRAPBOOK & HAND-DRAWN DECORATIONS
+       ========================================= */
+    .tape {
+      position: absolute;
+      width: 72px;
+      height: 22px;
+      background-color: var(--tape-bg);
+      border-left: 1px dashed rgba(145, 116, 86, 0.25);
+      border-right: 1px dashed rgba(145, 116, 86, 0.25);
+      box-shadow: 0 2px 5px rgba(95, 72, 52, 0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tape-top-left {
+      top: -9px;
+      left: 22px;
+      transform: rotate(-7deg);
+    }
+
+    .tape-top-right {
+      top: -9px;
+      right: 22px;
+      transform: rotate(6deg);
+    }
+
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .doodle-star-top {
+      width: 28px;
+      height: 28px;
+      top: 18px;
+      right: 18px;
+      transform: rotate(12deg);
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .doodle-heart-right {
+      width: 30px;
+      height: 28px;
+      top: 46%;
+      right: 12px;
+      opacity: 0.72;
+      animation: gentlePulse 3.6s ease-in-out infinite;
+    }
+
+    .doodle-swirl-bottom {
+      width: 74px;
+      height: 18px;
+      bottom: 54px;
+      left: 18px;
+      opacity: 0.8;
+    }
+
+    /* =========================================
+       VIEWS & WRITING ANIMATION
+       ========================================= */
+    .view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .view.view-active {
+      display: block;
+    }
+
+    .view.view-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-header {
+      margin-bottom: 18px;
+    }
+
+    .note-tag {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--accent-rose);
+      background-color: rgba(244, 199, 208, 0.28);
+      padding: 1px 11px;
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 6px;
+    }
+
+    .greeting-text {
+      font-family: var(--font-hand);
+      font-size: clamp(2.45rem, 8.5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-ink);
+      letter-spacing: 0.01em;
+    }
+
+    .typed-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .type-line {
+      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+      color: var(--text-ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .type-line.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pertanyaan Utama */
+    .question-block {
+      position: relative;
+      text-align: center;
+      margin: 12px 0 26px;
+      padding: 18px 10px 14px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(244, 199, 208, 0.22) 20%,
+        rgba(244, 199, 208, 0.32) 50%,
+        rgba(244, 199, 208, 0.22) 80%,
+        transparent 100%
+      );
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-block.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .main-question {
+      font-family: var(--font-hand);
+      font-size: clamp(2.4rem, 9.5vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--accent-rose-dark);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .question-underline {
+      width: 120px;
+      height: 3px;
+      margin: 0 auto 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+    }
+
+    /* =========================================
+       BUTTONS & INTERACTIONS
+       ========================================= */
+    .actions-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .action-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 999px;
+    }
+
+    /* Tombol Utama: "❤️ Mau" */
+    .btn-yes {
+      min-width: 156px;
+      min-height: 52px;
+      padding: 13px 30px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #e1687d 0%, var(--accent-warm-red) 100%);
+      box-shadow: var(--shadow-btn-yes);
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+      animation: softBounce 2.8s ease-in-out infinite;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow:
+        0 14px 26px -8px rgba(217, 93, 114, 0.65),
+        0 4px 10px -2px rgba(217, 93, 114, 0.3);
+      filter: brightness(1.03);
+    }
+
+    .btn-yes:active {
+      transform: translateY(1px) scale(0.96);
+      box-shadow: 0 5px 12px -4px rgba(217, 93, 114, 0.45);
+    }
+
+    /* Penanda posisi awal tombol "Ga Mau" */
+    .no-btn-anchor {
+      min-width: 122px;
+      min-height: 46px;
+      padding: 10px 20px;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Tombol Playful: "🙈 Ga Mau" */
+    .btn-no {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 40;
+      min-width: 118px;
+      min-height: 46px;
+      max-width: calc(100vw - 32px);
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      background-color: var(--paper-surface);
+      border: 1.5px solid #decbb6;
+      box-shadow: var(--shadow-btn-no);
+      white-space: nowrap;
+      will-change: transform;
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        opacity 0.3s ease;
+    }
+
+    .btn-no:hover {
+      background-color: #fdf3f5;
+      border-color: var(--accent-rose);
+      color: var(--accent-rose-dark);
+    }
+
+    .btn-no.is-nudged {
+      animation: miniShake 0.28s ease;
+    }
+
+    .btn-no.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tease-caption {
+      min-height: 24px;
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      color: var(--accent-rose);
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    /* =========================================
+       CELEBRATION PAGE
+       ========================================= */
+    #celebration-view {
+      position: relative;
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .sticky-badge {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #6b4c35;
+      background-color: var(--sticky-bg);
+      padding: 4px 14px;
+      border-radius: 4px;
+      box-shadow: 0 3px 8px rgba(110, 82, 52, 0.14);
+      transform: rotate(3.5deg);
+      margin-bottom: 10px;
+    }
+
+    .celeb-heading {
+      font-family: var(--font-hand);
+      font-size: clamp(2.8rem, 11vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--accent-warm-red);
+      margin-bottom: 6px;
+    }
+
+    .celeb-sub {
+      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 22px;
+    }
+
+    .love-letter-box {
+      position: relative;
+      background-color: #fffcf7;
+      border: 1px dashed #dfc8b2;
+      border-radius: 12px;
+      padding: 26px 20px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .mini-doodle-top {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      width: 26px;
+      height: 26px;
+      transform: rotate(10deg);
+    }
+
+    .accepted-message {
+      font-family: var(--font-hand);
+      font-size: clamp(1.85rem, 6.8vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-ink);
+    }
+
+    .letter-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .letter-divider span {
+      height: 1px;
+      width: 56px;
+      background-color: #e2ceba;
+    }
+
+    .letter-divider small {
+      font-size: 0.95rem;
+      color: var(--accent-rose);
+    }
+
+    .closing-words {
+      font-family: var(--font-hand);
+      font-size: clamp(1.65rem, 6vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--accent-rose-dark);
+    }
+
+    .celebration-footer {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-replay {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: #f6efe3;
+      border: 1px solid #e2d3be;
+      border-radius: 999px;
+      padding: 10px 20px;
+      min-height: 44px;
+      cursor: pointer;
+      transition:
+        transform 0.22s ease,
+        background-color 0.22s ease,
+        color 0.22s ease;
+    }
+
+    .btn-replay:hover {
+      background-color: #ede2d1;
+      color: var(--text-ink);
+      transform: translateY(-1px) scale(1.03);
+    }
+
+    .btn-replay:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================
+       CARD FOOTER
+       ========================================= */
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(226, 206, 186, 0.55);
+      text-align: center;
+    }
+
+    .made-for {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================
+       FLOATING HEARTS & CONFETTI FX
+       ========================================= */
+    .celebration-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .fx-piece {
+      position: absolute;
+      bottom: -36px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatUp gentleEase linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 24px), calc(-100vh - 80px), 0)
+          rotate(var(--spin-deg, 140deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    @keyframes softBounce {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.02);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(12deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(18deg);
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1) rotate(-6deg);
+      }
+      50% {
+        transform: scale(1.1) rotate(2deg);
+      }
+    }
+
+    @keyframes miniShake {
+      0%, 100% {
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(0.97);
+      }
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS (MOBILE-FIRST -> DESKTOP)
+       ========================================= */
+    @media (min-width: 480px) {
+      .page-wrapper {
+        padding: 36px 20px;
+      }
+
+      .letter-card {
+        padding: 44px 36px 30px;
+        border-radius: 16px;
+      }
+
+      .love-letter-box {
+        padding: 32px 28px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .page-wrapper {
+        padding: 48px 24px;
+      }
+
+      .letter-card {
+        max-width: 650px;
+        padding: 50px 48px 34px;
+      }
+
+      .doodle-star-top {
+        width: 34px;
+        height: 34px;
+        top: 24px;
+        right: 28px;
+      }
+
+      .doodle-heart-right {
+        width: 38px;
+        height: 34px;
+        right: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lapisan partikel hati & confetti lembut saat celebration -->
+  <div id="celebration-fx" class="celebration-fx" aria-hidden="true"></div>
+
+  <!-- Layer tombol "Ga Mau" yang kabur agar selalu aman di dalam viewport -->
+  <button
+    type="button"
+    id="no-btn"
+    class="btn btn-no"
+    aria-label="Ga Mau"
+  >
+    Ga Mau
+  </button>
+
+  <main class="page-wrapper">
+    <!-- Kertas Surat Utama -->
+    <article id="letter-card" class="letter-card" aria-live="polite">
+      <!-- Dekorasi Scrapbook / Hand-drawn SVG -->
+      <span class="tape tape-top-left" aria-hidden="true"></span>
+      <span class="tape tape-top-right" aria-hidden="true"></span>
+
+      <svg class="doodle doodle-star-top" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path
+          d="M18 3L21.7 13.3L32.5 14.2L24.2 21.1L26.8 31.8L18 25.9L9.2 31.8L11.8 21.1L3.5 14.2L14.3 13.3L18 3Z"
+          stroke="#C87D8B"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <svg class="doodle doodle-heart-right" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <path
+          d="M20 32.5C20 32.5 4.5 22.3 4.5 11.4C4.5 6.8 8.1 3.5 12.4 3.5C15.4 3.5 18.2 5.1 20 7.7C21.8 5.1 24.6 3.5 27.6 3.5C31.9 3.5 35.5 6.8 35.5 11.4C35.5 22.3 20 32.5 20 32.5Z"
+          stroke="#D46A7E"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <svg class="doodle doodle-swirl-bottom" viewBox="0 0 88 22" fill="none" aria-hidden="true">
+        <path
+          d="M3 14C14 5 24 19 36 10C48 1 58 18 71 9C77 5 81 8 85 12"
+          stroke="#D7BFA9"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- HALAMAN 1: PERTANYAAN / LAMARAN -->
+      <section id="proposal-view" class="view view-active">
+        <header class="letter-header">
+          <span class="note-tag">catatan kecil dari jarvis</span>
+          <h1 id="greeting-text" class="greeting-text">Hai, Cantik...</h1>
+        </header>
+
+        <div class="typed-lines" id="typed-lines">
+          <p class="type-line" data-delay="450">
+            Dari sekian banyak hari biasa, entah kenapa obrolan sama kamu selalu bikin hari terasa lebih ringan.
+          </p>
+          <p class="type-line" data-delay="1850">
+            Aku nggak jago bikin janji muluk-muluk, cuma pengen selalu ada, dengerin cerita kamu, dan bikin kamu senyum.
+          </p>
+          <p class="type-line" data-delay="3350">
+            Jadi sebelum makin kepanjangan, aku mau nanya satu hal penting...
+          </p>
+        </div>
+
+        <div id="question-block" class="question-block">
+          <div class="question-underline" aria-hidden="true"></div>
+          <h2 class="main-question">Will u be my girlfriend?</h2>
+        </div>
+
+        <div class="actions-area">
+          <!-- Slot penanda posisi awal tombol "Ga Mau" agar layout rapi -->
+          <div class="action-buttons-row">
+            <button type="button" id="yes-btn" class="btn btn-yes">
+              ❤️ Mau
+            </button>
+
+            <div id="no-btn-anchor" class="no-btn-anchor" aria-hidden="true"></div>
+          </div>
+
+          <p id="tease-caption" class="tease-caption" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: CELEBRATION -->
+      <section id="celebration-view" class="view" aria-hidden="true">
+        <div class="sticky-badge" aria-hidden="true">resmi! ♡</div>
+
+        <div class="celebration-top">
+          <h2 class="celeb-heading">YEAYYY ❤️</h2>
+          <p class="celeb-sub">Kerin akhirnya bilang mau 🥹</p>
+        </div>
+
+        <div class="love-letter-box">
+          <svg class="mini-doodle-top" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              d="M14 3L16.5 10.5L24 13L16.5 15.5L14 23L11.5 15.5L4 13L11.5 10.5L14 3Z"
+              fill="#F5C6CE"
+              stroke="#C87D8B"
+              stroke-width="1.5"
+            />
+          </svg>
+
+          <p class="accepted-message">Makasih udah percaya aku</p>
+
+          <div class="letter-divider" aria-hidden="true">
+            <span></span>
+            <small>♡</small>
+            <span></span>
+          </div>
+
+          <p class="closing-words">I love you so much, selamanya saling cinta ya.</p>
+        </div>
+
+        <div class="celebration-footer">
+          <button type="button" id="replay-btn" class="btn-replay">
+            Baca lagi dari awal ↺
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer kecil personal di bagian bawah kertas -->
+      <footer class="card-footer">
+        <p class="made-for">dibuat khusus buat Cantik ♡</p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const CONFIG = {
+        sender: 'Jarvis',
+        partnerName: 'Kerin',
+        nickname: 'Cantik',
+        question: 'Will u be my girlfriend?',
+        acceptedMessage: 'Makasih udah percaya aku',
+        closingWords: 'I love you so much, selamanya saling cinta ya.',
+        noButtonTexts: [
+          'Ga Mau',
+          'Yakin?',
+          'Serius? 🥺',
+          'Pikir lagi dong...',
+          'Jangan gitu 😭',
+          'Klik yang sebelah aja ❤️',
+          'Udah ga ada pilihan 😌'
+        ],
+        evadesPerTextStep: 1,
+        safeMargin: 18,
+        pointerTriggerRadius: 88
+      };
+
+      const letterCard = document.getElementById('letter-card');
+      const proposalView = document.getElementById('proposal-view');
+      const celebrationView = document.getElementById('celebration-view');
+      const typedLines = Array.from(document.querySelectorAll('.type-line'));
+      const questionBlock = document.getElementById('question-block');
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const noBtnAnchor = document.getElementById('no-btn-anchor');
+      const teaseCaption = document.getElementById('tease-caption');
+      const replayBtn = document.getElementById('replay-btn');
+      const celebrationFx = document.getElementById('celebration-fx');
+
+      let evadeCount = 0;
+      let textStepIndex = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let isCelebrating = false;
+      let fxIntervalId = null;
+      let writingTimeouts = [];
+
+      const isTouchDevice = () =>
+        window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+
+      function clearWritingTimers() {
+        writingTimeouts.forEach((id) => clearTimeout(id));
+        writingTimeouts = [];
+      }
+
+      function runLetterWritingAnimation() {
+        clearWritingTimers();
+
+        typedLines.forEach((line) => line.classList.remove('is-shown'));
+        questionBlock.classList.remove('is-shown');
+
+        typedLines.forEach((line) => {
+          const delay = Number(line.dataset.delay) || 400;
+          const tid = setTimeout(() => {
+            line.classList.add('is-shown');
+          }, delay);
+          writingTimeouts.push(tid);
+        });
+
+        const lastDelay = typedLines.reduce(
+          (max, el) => Math.max(max, Number(el.dataset.delay) || 0),
+          0
+        );
+
+        const questionTid = setTimeout(() => {
+          questionBlock.classList.add('is-shown');
+        }, lastDelay + 950);
+
+        writingTimeouts.push(questionTid);
+      }
+
+      function placeNoButtonAtAnchor() {
+        if (isCelebrating) return;
+        const anchorRect = noBtnAnchor.getBoundingClientRect();
+        if (anchorRect.width === 0 || anchorRect.height === 0) return;
+
+        currentX = anchorRect.left;
+        currentY = anchorRect.top;
+        applyNoButtonPosition(currentX, currentY);
+      }
+
+      function applyNoButtonPosition(x, y) {
+        const btnRect = noBtn.getBoundingClientRect();
+        const btnWidth = btnRect.width || noBtn.offsetWidth || 120;
+        const btnHeight = btnRect.height || noBtn.offsetHeight || 46;
+
+        const minX = CONFIG.safeMargin;
+        const minY = CONFIG.safeMargin;
+        const maxX = Math.max(minX, window.innerWidth - btnWidth - CONFIG.safeMargin);
+        const maxY = Math.max(minY, window.innerHeight - btnHeight - CONFIG.safeMargin);
+
+        const clampedX = Math.min(Math.max(x, minX), maxX);
+        const clampedY = Math.min(Math.max(y, minY), maxY);
+
+        currentX = clampedX;
+        currentY = clampedY;
+
+        noBtn.style.transform = `translate3d(${Math.round(clampedX)}px, ${Math.round(clampedY)}px, 0)`;
+      }
+
+      function updateNoButtonText() {
+        const nextIndex = Math.min(
+          Math.floor(evadeCount / CONFIG.evadesPerTextStep),
+          CONFIG.noButtonTexts.length - 1
+        );
+
+        if (nextIndex !== textStepIndex) {
+          textStepIndex = nextIndex;
+          noBtn.textContent = CONFIG.noButtonTexts[textStepIndex];
+          noBtn.setAttribute('aria-label', CONFIG.noButtonTexts[textStepIndex]);
+
+          if (textStepIndex > 0) {
+            teaseCaption.textContent = `Eits, tombolnya nggak mau diajak bercanda (${textStepIndex}/${CONFIG.noButtonTexts.length - 1})`;
+          }
+        }
+      }
+
+      function moveNoButtonRandomly(avoidPoint = null) {
+        if (isCelebrating) return;
+
+        evadeCount += 1;
+        updateNoButtonText();
+
+        requestAnimationFrame(() => {
+          const btnWidth = noBtn.offsetWidth || 124;
+          const btnHeight = noBtn.offsetHeight || 46;
+          const yesRect = yesBtn.getBoundingClientRect();
+
+          const minX = CONFIG.safeMargin;
+          const minY = CONFIG.safeMargin;
+          const maxX = Math.max(minX, window.innerWidth - btnWidth - CONFIG.safeMargin);
+          const maxY = Math.max(minY, window.innerHeight - btnHeight - CONFIG.safeMargin);
+
+          let bestX = currentX;
+          let bestY = currentY;
+          let bestScore = -1;
+
+          for (let attempt = 0; attempt < 18; attempt++) {
+            const candidateX = minX + Math.random() * (maxX - minX);
+            const candidateY = minY + Math.random() * (maxY - minY);
+
+            const centerX = candidateX + btnWidth / 2;
+            const centerY = candidateY + btnHeight / 2;
+
+            let pointerDist = 9999;
+            if (avoidPoint && typeof avoidPoint.x === 'number' && typeof avoidPoint.y === 'number') {
+              pointerDist = Math.hypot(centerX - avoidPoint.x, centerY - avoidPoint.y);
+            }
+
+            const movedDist = Math.hypot(candidateX - currentX, candidateY - currentY);
+
+            const pad = 16;
+            const overlapsYes =
+              candidateX < yesRect.right + pad &&
+              candidateX + btnWidth > yesRect.left - pad &&
+              candidateY < yesRect.bottom + pad &&
+              candidateY + btnHeight > yesRect.top - pad;
+
+            const overlapPenalty = overlapsYes ? -600 : 0;
+            const score = pointerDist * 1.2 + movedDist * 0.65 + overlapPenalty;
+
+            if (score > bestScore) {
+              bestScore = score;
+              bestX = candidateX;
+              bestY = candidateY;
+            }
+          }
+
+          applyNoButtonPosition(bestX, bestY);
+
+          noBtn.classList.remove('is-nudged');
+          void noBtn.offsetWidth;
+          noBtn.classList.add('is-nudged');
+        });
+      }
+
+      function handlePointerMove(e) {
+        if (isCelebrating || isTouchDevice()) return;
+
+        const rect = noBtn.getBoundingClientRect();
+        const nearestX = Math.max(rect.left, Math.min(e.clientX, rect.right));
+        const nearestY = Math.max(rect.top, Math.min(e.clientY, rect.bottom));
+        const distance = Math.hypot(e.clientX - nearestX, e.clientY - nearestY);
+
+        if (distance < CONFIG.pointerTriggerRadius) {
+          moveNoButtonRandomly({ x: e.clientX, y: e.clientY });
+        }
+      }
+
+      function handleNoTouchStart(e) {
+        if (isCelebrating) return;
+        e.preventDefault();
+        const touch = e.touches && e.touches[0];
+        const point = touch ? { x: touch.clientX, y: touch.clientY } : null;
+        moveNoButtonRandomly(point);
+      }
+
+      function handleNoClick(e) {
+        if (isCelebrating) return;
+        e.preventDefault();
+        moveNoButtonRandomly({ x: e.clientX, y: e.clientY });
+      }
+
+      function spawnCelebrationPiece() {
+        if (!isCelebrating) return;
+
+        const symbols = ['❤️', '💗', '💕', '✨', '🌸', '♡'];
+        const piece = document.createElement('span');
+        piece.className = 'fx-piece';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const leftPercent = 4 + Math.random() * 92;
+        const sizeRem = 0.95 + Math.random() * 0.95;
+        const durationSec = 4.2 + Math.random() * 3.2;
+        const driftX = `${Math.round((Math.random() - 0.5) * 110)}px`;
+        const spinDeg = `${Math.round((Math.random() - 0.5) * 280)}deg`;
+
+        piece.style.left = `${leftPercent}%`;
+        piece.style.fontSize = `${sizeRem}rem`;
+        piece.style.animationDuration = `${durationSec}s`;
+        piece.style.setProperty('--drift-x', driftX);
+        piece.style.setProperty('--spin-deg', spinDeg);
+
+        celebrationFx.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, (durationSec + 0.3) * 1000);
+      }
+
+      function startCelebrationFx() {
+        stopCelebrationFx();
+        for (let i = 0; i < 10; i++) {
+          setTimeout(spawnCelebrationPiece, i * 140);
+        }
+        fxIntervalId = setInterval(spawnCelebrationPiece, 520);
+      }
+
+      function stopCelebrationFx() {
+        if (fxIntervalId) {
+          clearInterval(fxIntervalId);
+          fxIntervalId = null;
+        }
+        celebrationFx.innerHTML = '';
+      }
+
+      function goToCelebration() {
+        if (isCelebrating) return;
+        isCelebrating = true;
+
+        noBtn.classList.add('is-hidden');
+        letterCard.classList.add('is-transitioning');
+
+        setTimeout(() => {
+          proposalView.classList.remove('view-active', 'view-visible');
+          proposalView.setAttribute('aria-hidden', 'true');
+
+          celebrationView.classList.add('view-active');
+          celebrationView.setAttribute('aria-hidden', 'false');
+
+          letterCard.classList.remove('is-transitioning');
+          letterCard.classList.add('is-celebrating');
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              celebrationView.classList.add('view-visible');
+            });
+          });
+
+          startCelebrationFx();
+        }, 320);
+      }
+
+      function resetToStart() {
+        isCelebrating = false;
+        evadeCount = 0;
+        textStepIndex = 0;
+        teaseCaption.textContent = '';
+
+        noBtn.textContent = CONFIG.noButtonTexts[0];
+        noBtn.setAttribute('aria-label', CONFIG.noButtonTexts[0]);
+        noBtn.classList.remove('is-hidden');
+
+        stopCelebrationFx();
+
+        letterCard.classList.add('is-transitioning');
+
+        setTimeout(() => {
+          celebrationView.classList.remove('view-visible', 'view-active');
+          celebrationView.setAttribute('aria-hidden', 'true');
+
+          proposalView.classList.add('view-active');
+          proposalView.setAttribute('aria-hidden', 'false');
+
+          letterCard.classList.remove('is-celebrating', 'is-transitioning');
+
+          requestAnimationFrame(() => {
+            placeNoButtonAtAnchor();
+            requestAnimationFrame(() => {
+              proposalView.classList.add('view-visible');
+              runLetterWritingAnimation();
+            });
+          });
+        }, 300);
+      }
+
+      function handleResize() {
+        if (isCelebrating) return;
+        if (evadeCount === 0) {
+          placeNoButtonAtAnchor();
+        } else {
+          applyNoButtonPosition(currentX, currentY);
+        }
+      }
+
+      function init() {
+        proposalView.classList.add('view-active');
+        requestAnimationFrame(() => {
+          placeNoButtonAtAnchor();
+          requestAnimationFrame(() => {
+            proposalView.classList.add('view-visible');
+            runLetterWritingAnimation();
+          });
+        });
+
+        document.addEventListener('pointermove', handlePointerMove, { passive: true });
+        noBtn.addEventListener('touchstart', handleNoTouchStart, { passive: false });
+        noBtn.addEventListener('click', handleNoClick);
+        yesBtn.addEventListener('click', goToCelebration);
+        replayBtn.addEventListener('click', resetToStart);
+        window.addEventListener('resize', handleResize);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
